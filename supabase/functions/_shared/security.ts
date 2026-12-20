@@ -1,7 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 export function cors(req: Request) {
   const origin = req.headers.get('origin') || '';
-  const allowed = (Deno.env.get('ALLOWED_ORIGINS') || '').split(',').map(s => s.trim());
+  const allowed = (Deno.env.get('ALLOWED_ORIGINS') || 'https://casteloaafonso-arch.github.io,http://127.0.0.1:4174,http://localhost:5173').split(',').map(s => s.trim());
   return { 'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : 'null', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Vary': 'Origin', 'Cache-Control': 'no-store', 'Content-Type': 'application/json' };
 }
 export async function authenticate(req: Request) {
