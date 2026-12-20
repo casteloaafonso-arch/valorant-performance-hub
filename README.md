@@ -35,9 +35,9 @@ O build gera `dist/` e a lista de ficheiros estáticos da PWA. Os testes usam re
 
 1. Cria o teu projeto no plano adequado; não é necessário contratar serviços nesta entrega.
 2. Numa base nova, executa `supabase/schema.sql` uma única vez no SQL Editor.
-3. Executa `supabase/migrations/202612200001_hub.sql` uma vez. Se já tens o schema antigo, aplica apenas esta migração. Não elimina tabelas nem dados.
+3. Executa as migrações em `supabase/migrations/` por ordem. Se já tens o schema antigo, aplica apenas as migrações. Não eliminam tabelas nem dados.
 4. Ativa Auth por email/palavra-passe; configura Site URL e Redirect URLs com o teu endereço de Pages. Confirma o email quando solicitado.
-5. Define `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em `.env.local` ou nas Repository Variables do GitHub. Estes dois valores são públicos; a proteção é feita por Auth e RLS.
+5. Esta publicação usa os valores públicos em `.env.production`. Para outro projeto, altera esse ficheiro ou usa `.env.local`. Estes dois valores são públicos; a proteção é feita por Auth e RLS.
 6. Em Definições → Supabase & Backup, guarda a configuração e inicia sessão. Usa Sincronizar para enviar o estado atual.
 7. Num segundo dispositivo, restaura primeiro a cloud. Depois, se desejado, ativa **Guardar alterações automaticamente** em Dados reais. A gravação é feita após 3 segundos sem alterações. O modelo é pessoal: edições simultâneas de backups em vários dispositivos usam a última gravação, sem resolução colaborativa de conflitos.
 
@@ -136,7 +136,7 @@ git remote add origin URL_DO_TEU_REPOSITORIO
 git push -u origin main
 ```
 
-4. Em Settings → Pages, escolhe **GitHub Actions**. Define as duas Repository Variables públicas do Supabase, se aplicável.
+4. Em Settings → Pages, escolhe **GitHub Actions**. O build lê a configuração pública Supabase de `.env.production`.
 5. O workflow executa instalação com lockfile, TypeScript, lint, testes TypeScript/Python e build. Só publica se todos passarem. PRs são verificados sem deployment.
 6. O `base` é calculado a partir do nome real do repositório. O URL final é devolvido pelo passo `deploy-pages` com o proprietário real; não foi assumido um username.
 
