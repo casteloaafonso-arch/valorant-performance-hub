@@ -5,10 +5,9 @@ const STORAGE_KEY = 'valorant_performance_hub_fearless_v3';
 
 export function getEnvSupabaseConfig(): SupabaseConfig {
   try {
-    const meta = import.meta as unknown as { env?: Record<string, string | undefined> };
     return {
-      url: meta.env?.VITE_SUPABASE_URL || '',
-      anonKey: meta.env?.VITE_SUPABASE_ANON_KEY || '',
+      url: import.meta.env.VITE_SUPABASE_URL || '',
+      anonKey: import.meta.env.VITE_SUPABASE_ANON_KEY || '',
     };
   } catch {
     return { url: '', anonKey: '' };
