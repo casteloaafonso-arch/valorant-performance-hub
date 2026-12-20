@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.local
+*.tsbuildinfo
+__pycache__/
+*.pyc
+tools/.uploaded_runs.json
+tools/.watcher-state.json
+tools/.watcher-queue.json
+tools/watcher.log
+
+.watcher/
+private/
+*-PRIVADO*

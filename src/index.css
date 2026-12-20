@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-val-red: #FF4655;
+  --color-val-red-hover: #E63946;
+  --color-val-dark: #0B0D10;
+  --color-val-surface: #111419;
+  --color-val-card: #171B22;
+  --color-val-elevated: #191D27;
+  --color-val-border: #252A33;
+  --color-val-gold: #F5C542;
+  --color-val-cyan: #38BDF8;
+  --color-val-emerald: #22C55E;
+  --font-display: "Barlow Condensed", "DIN Condensed", "Arial Narrow", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #0B0D10;
+    color: #F4F4F5;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #0B0D10;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -20%, rgba(255, 70, 85, 0.09), transparent 72%),
+      radial-gradient(circle at 95% 95%, rgba(255, 70, 85, 0.04), transparent 38%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.07);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.esports-card {
+  background: rgba(17, 19, 26, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 28px -18px rgba(0, 0, 0, 0.8);
+}
+
+.esports-card-hover {
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.esports-card-hover:hover {
+  border-color: rgba(255, 70, 85, 0.35);
+  background: rgba(21, 24, 33, 0.94);
+}
+
+.red-text-glow {
+  text-shadow: 0 0 24px rgba(255, 70, 85, 0.45);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0D11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272B36;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF4655;
+}
+
+.sidebar-collapsed nav button span, .sidebar-collapsed nav ~ div, .sidebar-collapsed nav + div { display: none; }
+.sidebar-collapsed nav button { justify-content:center; padding: 1rem; }
+.sidebar-collapsed nav { padding-left: .25rem; padding-right: .25rem; }
+.sidebar-collapsed nav::before { content: "VPH"; display:block; text-align:center; color: #FF4655; margin-bottom: 1rem; }
+.sidebar-collapsed nav { overflow:hidden; }
+.sidebar-collapsed > div > div:first-child { display:none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

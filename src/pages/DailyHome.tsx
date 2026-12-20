@@ -1,0 +1,26 @@
+import type { HomePage as ExistingHome } from './HomePage';
+import { lisbonParts, lisbonInstant, addDays } from '@/lib/calendar';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+export function HomePage({ profile, sessions, praccs, liveValorant, onStartWarmup, onOpenActivity, onToggleSession, onToggleGoalItem }: Parameters<typeof ExistingHome>[0]) {
+  const now = new Date(), today = lisbonParts(now).date;
+  const dow = (new Date(`${today}T12:00Z`).getUTCDay() + 6) % 7, monday = addDays(today, -dow);
+  const todaySessions = sessions.filter(s => s.date === today && !s.cancelled).sort((a, b) => a.time.localeCompare(b.time));
+  const activities = sessions.filter(s => !s.kind || !['work', 'rest'].includes(s.kind));
+  const week = activities.filter(s => s.date >= monday && s.date < addDays(monday, 7) && !s.cancelled);
+  const minutes = week.filter(s => s.completed).reduce((a, s) => a + (s.actualMinutes ?? s.durationMinutes), 0);
+  const completion = week.length ? `${Math.round(100 * week.filter(s => s.completed).length / week.length)}%` : 'N/D';
+  const future = todaySessions.filter(s => !s.completed && +lisbonInstant(s.date, s.time) + s.durationMinutes * 60000 > +now);
+  const next = future.find(s => s.kind === 'tournament') || future[0];
+  const nextPracc = [...praccs].filter(p => ['Agendada', 'Confirmada'].includes(p.status) && +lisbonInstant(p.date, p.time) > +now).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+  const importedPracc = sessions.filter(s => s.source === 'ics' && s.category === 'scrim' && !s.cancelled && +lisbonInstant(s.date, s.time) > +now).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+  return <div className="space-y-6">
+    <header className="flex flex-wrap gap-4 items-center justify-between"><div><p className="text-sm text-[#9299A6]">{profile.teamName || 'Krypto Gaming'} · {profile.role} / IGL</p><h1 className="text-3xl font-semibold mt-1">{profile.riotId}</h1><p className="text-sm text-[#9299A6] mt-2">{liveValorant ? `${liveValorant.currentRank} · ${liveValorant.currentRr} RR · HenrikDev` : `${profile.currentRank} · ${profile.currentRr} RR · referência manual, por sincronizar`}</p></div><Button onClick={onStartWarmup}>Iniciar warmup</Button></header>
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{[['RR atual', liveValorant ? liveValorant.currentRr : 'N/D'], ['Win rate recente', liveValorant?.lastMatches.length ? `${liveValorant.winRatePct}%` : 'N/D'], ['Treino semanal', `${Math.round(minutes)} min`], ['Atividades concluídas', completion]].map(([label, value]) => <Card key={label}><CardContent className="pt-4"><p className="text-sm text-[#9299A6]">{label}</p><p className="text-2xl font-semibold mt-2">{value}</p></CardContent></Card>)}</div>
+    {next && <section className="rounded-xl bg-[#171B22] border border-[#FF4655]/40 p-5"><p className="text-sm text-[#9299A6]">Próxima atividade{next.kind === 'tournament' ? ' · prioritária' : ''}</p><h2 className="text-xl font-semibold mt-1">{next.time} · {next.title}</h2><p className="text-sm text-[#9299A6] mt-2">{next.durationMinutes} minutos previstos</p></section>}
+    <div className="grid lg:grid-cols-3 gap-5"><section className="lg:col-span-2 rounded-xl border border-[#252A33] bg-[#111419] p-5"><h2 className="text-lg font-semibold mb-4">O meu dia</h2>{!todaySessions.length && <p className="text-[#9299A6]">Sem atividades planeadas. Abre o calendário para organizar o dia.</p>}{todaySessions.map(s => <div key={s.id} className="flex gap-4 items-center py-3 border-b border-[#252A33] last:border-0"><time className="text-sm text-[#9299A6]">{s.time}</time><div className="flex-1"><p className={s.completed ? 'line-through text-[#9299A6]' : ''}>{s.title}</p><p className="text-sm text-[#9299A6]">{s.durationMinutes} min · {s.completed ? 'Concluída' : 'Planeada'}{s.actualMinutes !== undefined ? ` · ${Math.round(s.actualMinutes)} min reais` : ''}</p></div><Button size="sm" variant="outline" onClick={() => onToggleSession(s.id)}>{s.completed ? 'Reabrir' : 'Concluir'}</Button></div>)}</section>
+      <div className="space-y-5"><section className="rounded-xl border border-[#252A33] bg-[#111419] p-5"><h2 className="text-lg font-semibold">Próxima pracc</h2><p className="mt-3">{nextPracc ? `vs ${nextPracc.opponent}` : importedPracc?.title || 'Sem pracc confirmada'}</p><p className="text-sm text-[#9299A6] mt-1">{nextPracc ? `${nextPracc.date} · ${nextPracc.time}` : importedPracc ? `${importedPracc.date} · ${importedPracc.time}` : 'Importa um calendário ou adiciona uma pracc.'}</p><Button variant="ghost" size="sm" className="mt-3" onClick={() => onOpenActivity('pracc')}>Ver competitivo</Button></section>
+      <section className="rounded-xl border border-[#252A33] bg-[#111419] p-5"><h2 className="text-lg font-semibold mb-3">Objetivos da semana</h2>{profile.weeklyGoalChecklist.slice(0, 3).map(goal => <label key={goal.id} className="flex gap-3 text-sm py-2"><input type="checkbox" checked={goal.done} onChange={() => onToggleGoalItem(goal.id)} /><span>{goal.label}</span></label>)}</section></div>
+    </div><p className="text-sm text-[#9299A6]">Objetivo: {profile.targetRank}. O limite de acesso a Radiant varia; o RR de referência do perfil não garante uma posição no leaderboard.</p>
+  </div>;
+}

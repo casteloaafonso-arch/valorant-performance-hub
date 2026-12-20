@@ -1,0 +1,21 @@
+{
+  "name": "VALORANT PERFORMANCE HUB",
+  "short_name": "VPHub",
+  "description": "Plataforma profissional de treino competitivo de Valorant — warmups, evolução mecânica, VOD review e calendário.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0D10",
+  "theme_color": "#FF4655",
+  "orientation": "portrait-primary",
+  "lang": "pt-PT",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "sports", "productivity"]
+}
