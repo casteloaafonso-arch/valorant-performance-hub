@@ -1,0 +1,7 @@
+[functions.sync-proxy]
+# Handler validates the user with Auth.getUser, supports current signing keys.
+verify_jwt = false
+[functions.pracc-webhook]
+verify_jwt = false
+[functions.scheduled-sync]
+verify_jwt = false
