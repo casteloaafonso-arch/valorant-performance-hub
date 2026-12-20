@@ -158,6 +158,7 @@ export function OnboardingModal({
               <div>
                 <label className="text-[10px] uppercase font-semibold text-zinc-400 block mb-1">Rank Atual</label>
                 <SelectField value={currentRank} onChange={(e) => setCurrentRank(e.target.value)}>
+                  {!VALORANT_RANKS.includes(currentRank) && <option value={currentRank}>{currentRank}</option>}
                   {VALORANT_RANKS.map((r) => <option key={r}>{r}</option>)}
                 </SelectField>
               </div>

@@ -40,7 +40,7 @@ export const INITIAL_PROFILE: PlayerProfile = {
   ],
   sensitivity: 0.1,
   dpi: 1600,
-  resolution: '1920x1080 (HP 144 Hz)',
+  resolution: '1920x1080',
   crosshairCode: '0;P;c;5;h;0;f;0;0l;4;0o;2;0a;1;0f;0;1b;0',
   soundEnabled: true,
   soundVolume: 0.7,

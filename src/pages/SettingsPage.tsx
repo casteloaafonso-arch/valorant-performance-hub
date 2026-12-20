@@ -360,6 +360,7 @@ export function SettingsPage({
             <div>
               <label className="text-[10px] font-semibold uppercase text-zinc-500 block mb-1">Rank Atual</label>
               <SelectField value={profile.currentRank} onChange={(e) => onUpdateProfile({ currentRank: e.target.value })}>
+                {!VALORANT_RANKS.includes(profile.currentRank) && <option value={profile.currentRank}>{profile.currentRank}</option>}
                 {VALORANT_RANKS.map((r) => <option key={r}>{r}</option>)}
               </SelectField>
             </div>
@@ -454,7 +455,7 @@ export function SettingsPage({
       {/* Peripherals + Sens History in clean collapsible panels */}
       <CollapsiblePanel
         title="Periféricos & hardware"
-        subtitle="Razer Viper V4 Pro · Artisan Zero Soft XL · Wooting 60HE+ · HP 144 Hz"
+        subtitle="Configuração guardada no teu backup privado"
       >
         <div className="grid sm:grid-cols-2 gap-2.5">
           {((state.personalReference?.PERIPHERALS_GEAR || PERIPHERALS_GEAR) as typeof PERIPHERALS_GEAR).map((g) => (
@@ -474,7 +475,7 @@ export function SettingsPage({
 
       <CollapsiblePanel
         title="Histórico de sensibilidades"
-        subtitle="8 configurações testadas — regra atual: manter 1600 DPI / 0,1 fixa"
+        subtitle="Histórico importado do backup privado"
         badge="160 eDPI"
       >
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
