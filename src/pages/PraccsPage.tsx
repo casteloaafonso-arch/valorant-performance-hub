@@ -100,7 +100,8 @@ export function PraccsPage({
     try {
     const text = await file.text();
     setImportText(text);
-    const parsed = parseIcsCalendar(text, mainAgent);
+    const single = /BEGIN:VCALENDAR/i.test(text) ? null : parsePraccText(text, mainAgent);
+    const parsed = /BEGIN:VCALENDAR/i.test(text) ? parseIcsCalendar(text, mainAgent) : single ? [single] : [];
     setIcsFileCount(parsed.length);
     if (parsed.length) toast.success(`${parsed.length} evento(s) detetado(s) no ficheiro .ics!`);
     else toast.error('Nenhum evento VEVENT válido encontrado neste ficheiro.');
